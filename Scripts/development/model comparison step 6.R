@@ -7,18 +7,18 @@
 # Same data, priors and settings as in "random slopes step by step.R".
 #
 # Usage (each fit in its own R process, system library):
-#   Rscript --no-init-file "model comparison step 6.R" fit 4c
-#   Rscript --no-init-file "model comparison step 6.R" fit 4b
-#   Rscript --no-init-file "model comparison step 6.R" fit 4d
-#   Rscript --no-init-file "model comparison step 6.R" fit 4c_tw
-#   Rscript --no-init-file "model comparison step 6.R" summary
+#   Rscript --no-init-file "Scripts/development/model comparison step 6.R" fit 4c
+#   Rscript --no-init-file "Scripts/development/model comparison step 6.R" fit 4b
+#   Rscript --no-init-file "Scripts/development/model comparison step 6.R" fit 4d
+#   Rscript --no-init-file "Scripts/development/model comparison step 6.R" fit 4c_tw
+#   Rscript --no-init-file "Scripts/development/model comparison step 6.R" summary
 
-setwd("C:/Dropbox/work/2017 iDiv/2018 insect biomass/Pollinator trends")
+source("R/00_paths.R"); setwd(paths$work)   # fitted models are read and written in <work>/model_outputs
 args <- commandArgs(trailingOnly = TRUE)
 mode <- args[1]
 suppressMessages(library(INLA))
 
-d <- readRDS("C:/Dropbox/Insect Biomass Trends/csvs/completeDataPollinators.RDS")
+d <- readRDS(paths$pollinator_data)
 
 # data structure, as in steps 3b / 4 ##########################################
 K  <- length(unique(d$Datasource_ID))

@@ -7,7 +7,7 @@
 # Gaume commented that the Swengel datasets, and likewise the British butterflies, should count as one dataset.
 # Call this in each analysis, after loading the data and before fitting.
 
-add_dataset_groupings <- function(d, file = "C:/Dropbox/work/2017 iDiv/2018 insect biomass/Pollinator trends/dataset_groupings.csv") {
+add_dataset_groupings <- function(d, file = paths$groupings) {
   g <- read.csv(file)
   stopifnot(!anyDuplicated(g$Datasource_ID))
   missing <- setdiff(g$Datasource_ID, d$Datasource_ID)

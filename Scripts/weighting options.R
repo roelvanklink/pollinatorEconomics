@@ -16,7 +16,7 @@
 # Only groups with data in a continent are used (weights renormalised), except bees_only, which uses the bee cell
 # even without data (then from the bee and continent trends only).
 
-setwd("C:/Dropbox/work/2017 iDiv/2018 insect biomass/Pollinator trends")
+source("R/00_paths.R"); setwd(paths$work)   # fitted models are read and written in <work>/model_outputs
 eff    <- c(Bees = 1, Butterflies = 0.44, Hoverflies = 0.43, Moths = 0.3)
 visits <- c(Bees = 1, Butterflies = 0.17, Hoverflies = 0.51, Moths = 0.23)
 schemes <- list(equal = c(Bees = 1, Butterflies = 1, Hoverflies = 1, Moths = 1), eff = eff,

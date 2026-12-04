@@ -4,13 +4,13 @@
 #   model_outputs/group trends per region 20261204.csv
 #   model_outputs/final model estimates weighted 20261204.csv
 # (Version 1, from the unconstrained taxon model, is figures/taxon_continent_trends_service_index.png.)
-# Usage: Rscript --no-init-file "taxon continent figure.R"
+# Usage: Rscript --no-init-file "Scripts/taxon continent figure.R"
 
-setwd("C:/Dropbox/work/2017 iDiv/2018 insect biomass/Pollinator trends")
+source("R/00_paths.R"); setwd(paths$work)   # fitted models are read and written in <work>/model_outputs
 library(ggplot2); library(grid)
 
-cells <- read.csv("model_outputs/group trends per region 20261204.csv", check.names = FALSE)
-idx   <- read.csv("model_outputs/final model estimates weighted 20261204.csv", check.names = FALSE)
+cells <- read.csv(file.path(paths$exports, "group trends per region 20261204.csv"), check.names = FALSE)
+idx   <- read.csv(file.path(paths$exports, "final model estimates weighted 20261204.csv"), check.names = FALSE)
 
 txt1 <- "#191919"; txt2 <- "#666666"; grid_col <- "#e6e6e6"
 blue <- "#257de0"; orange <- "#f47230"; nodata <- "#9c9c9c"
@@ -86,7 +86,7 @@ foot <- paste("Continents: negative binomial INLA model with random intercepts a
               "Global: same model with one global slope and group slopes, 47 datasets.",
               "Credible intervals from 1000 joint posterior draws. 2026-12-04.")
 
-out <- "figures/taxon_continent_trends_service_index_v2.png"
+out <- file.path(paths$graphs, "taxon_continent_trends_service_index_v2.png")
 ragg::agg_png(out, width = 10, height = 9.4, units = "in", res = 200, background = "white")
 grid.newpage()
 pushViewport(viewport(layout = grid.layout(3, 1, heights = unit(c(0.53, 0.40, 0.07), "null"))))
