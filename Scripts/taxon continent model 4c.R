@@ -9,14 +9,14 @@
 #   weight = effectiveness x share; shares equal for now (2026-12-04). Effectiveness (Anne): bee 1,
 #   butterfly 0.44, hoverfly 0.43, moth 0.3.
 # Usage:
-#   Rscript --no-init-file "taxon continent model 4c.R" fit     # fit and save the model (~10 min)
-#   Rscript --no-init-file "taxon continent model 4c.R"         # summaries from the saved fit
+#   Rscript --no-init-file "Scripts/taxon continent model 4c.R" fit     # fit and save the model (~10 min)
+#   Rscript --no-init-file "Scripts/taxon continent model 4c.R"         # summaries from the saved fit
 #   Add exclude=<Datasource_ID>[,<ID>...] to either call for a sensitivity run without those datasets;
 #   outputs get the suffix _excl<IDs>, e.g. exclude=1571 (Pakistan pollinators) -> taxon_continent_4c_trends_excl1571.csv
 
-setwd("C:/Dropbox/work/2017 iDiv/2018 insect biomass/Pollinator trends")
+source("R/00_paths.R"); setwd(paths$work)   # fitted models are read and written in <work>/model_outputs
 suppressMessages(library(INLA))
-d <- readRDS("C:/Dropbox/Insect Biomass Trends/csvs/completeDataPollinators.RDS")
+d <- readRDS(paths$pollinator_data)
 args    <- commandArgs(trailingOnly = TRUE)
 excl    <- sub("^exclude=", "", grep("^exclude=", args, value = TRUE))
 excl    <- if (length(excl)) as.integer(strsplit(excl, ",")[[1]]) else integer(0)

@@ -2,3 +2,7 @@
 .Rhistory
 .RData
 .Ruserdata
+
+# fitted models and other R objects: too large for git; they live in the Dropbox working folder (see R/00_paths.R)
+*.rds
+*.RDS

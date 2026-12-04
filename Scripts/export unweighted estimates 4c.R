@@ -8,14 +8,14 @@
 #   Model 4c: negative binomial with one dispersion per dataset; random intercepts and slopes for dataset,
 #   location and plot; Period; iid dataset x year. No pollinator group terms, no weights.
 # The script first checks from the model objects themselves that each file is the model described above,
-# and stops if not. Usage: Rscript --no-init-file "export unweighted estimates 4c.R"
+# and stops if not. Usage: Rscript --no-init-file "Scripts/export unweighted estimates 4c.R"
 
-setwd("C:/Dropbox/work/2017 iDiv/2018 insect biomass/Pollinator trends")
+source("R/00_paths.R"); setwd(paths$work)   # fitted models are read and written in <work>/model_outputs
 suppressMessages(library(INLA))
 f_glob <- "model_outputs/step6_model_4c.rds"
 f_cont <- "model_outputs/continent_model_4c.rds"
-f_out  <- "model_outputs/final model estimates unweighted 4c 20261204.csv"
-d <- readRDS("C:/Dropbox/Insect Biomass Trends/csvs/completeDataPollinators.RDS")
+f_out  <- file.path(paths$exports, "final model estimates unweighted 4c 20261204.csv")
+d <- readRDS(paths$pollinator_data)
 
 # checks #######################################################################
 check_4c <- function(m, label) {

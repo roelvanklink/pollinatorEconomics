@@ -13,12 +13,12 @@
 # Continents: Central + South America -> Latin America; Europe NOT split;
 #   Africa (1 dataset) and Oceania (2) dropped.
 # Run with the system R library (INLA), not inside the renv project:
-#   Rscript --no-init-file "continent models step by step.R"
+#   Rscript --no-init-file "Scripts/development/continent models step by step.R"
 
-setwd("C:/Dropbox/work/2017 iDiv/2018 insect biomass/Pollinator trends")
+source("R/00_paths.R"); setwd(paths$work)   # fitted models are read and written in <work>/model_outputs
 library(INLA)
 
-d <- readRDS("C:/Dropbox/Insect Biomass Trends/csvs/completeDataPollinators.RDS")
+d <- readRDS(paths$pollinator_data)
 
 prior.int <- list(prec = list(prior = "pc.prec", param = c(1,    0.5)))
 prior.slp <- list(prec = list(prior = "pc.prec", param = c(0.05, 0.5)))
@@ -75,8 +75,8 @@ year_terms <- list(
   "4b" = "f(iYear, model = 'ar1', values = seq(val[1], val[2]), hyper = prior.ar, replicate = Plot_ID_rep)")
 
 # extra versions (2026-12-03), fitted one at a time, each in its own R process:
-#   Rscript --no-init-file "continent models step by step.R" fit 4c_twa
-#   Rscript --no-init-file "continent models step by step.R" fit 4d
+#   Rscript --no-init-file "Scripts/development/continent models step by step.R" fit 4c_twa
+#   Rscript --no-init-file "Scripts/development/continent models step by step.R" fit 4d
 #   4d:     both year terms (best global model in step 6), nbinomial per dataset
 #   4c_twa: 4c with ONE Tweedie family, p fixed at 1.5 (internal 0), offset log(exp(8)),
 #           vague prior on log(phi) starting at the median of the step-6 single-dataset pre-fits

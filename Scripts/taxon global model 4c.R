@@ -6,12 +6,12 @@
 #   - random slope per pollinator group, sum-to-zero, so cYear is the average group trend
 # Trend of group g = cYear + group slope g.
 # Usage:
-#   Rscript --no-init-file "taxon global model 4c.R" fit   # fit and save (~5 min)
-#   Rscript --no-init-file "taxon global model 4c.R"       # joint posterior draws of the group trends
+#   Rscript --no-init-file "Scripts/taxon global model 4c.R" fit   # fit and save (~5 min)
+#   Rscript --no-init-file "Scripts/taxon global model 4c.R"       # joint posterior draws of the group trends
 
-setwd("C:/Dropbox/work/2017 iDiv/2018 insect biomass/Pollinator trends")
+source("R/00_paths.R"); setwd(paths$work)   # fitted models are read and written in <work>/model_outputs
 suppressMessages(library(INLA))
-d <- readRDS("C:/Dropbox/Insect Biomass Trends/csvs/completeDataPollinators.RDS")
+d <- readRDS(paths$pollinator_data)
 f_model <- "model_outputs/taxon_global_model_4c.rds"
 f_draws <- "model_outputs/taxon_global_4c_draws.rds"
 

@@ -14,16 +14,16 @@
 #   continents: model_outputs/taxon_continent_model_4c_min2_stz2.rds ("taxon continent model 4c.R" fit mincell=2 stz2),
 #               draws model_outputs/taxon_continent_4c_draws_min2_stz2.rds
 #   global:     model_outputs/taxon_global_model_4c.rds ("taxon global model 4c.R"), draws taxon_global_4c_draws.rds
-# Usage: Rscript --no-init-file "export weighted estimates.R"
+# Usage: Rscript --no-init-file "Scripts/export weighted estimates.R"
 
-setwd("C:/Dropbox/work/2017 iDiv/2018 insect biomass/Pollinator trends")
+source("R/00_paths.R"); setwd(paths$work)   # fitted models are read and written in <work>/model_outputs
 suppressMessages(library(INLA))
-d <- readRDS("C:/Dropbox/Insect Biomass Trends/csvs/completeDataPollinators.RDS")
+d <- readRDS(paths$pollinator_data)
 obs_ids <- function(dat) unique(dat$Datasource_ID[apply(!is.na(as.matrix(dat$Y)), 1, any)])
 day <- "20261204"
-f_w  <- paste0("model_outputs/final model estimates weighted ", day, ".csv")
-f_g  <- paste0("model_outputs/group trends per region ", day, ".csv")
-f_dr <- paste0("model_outputs/group trends per region posterior draws ", day, ".csv")
+f_w  <- file.path(paths$exports, paste0("final model estimates weighted ", day, ".csv"))
+f_g  <- file.path(paths$exports, paste0("group trends per region ", day, ".csv"))
+f_dr <- file.path(paths$exports, paste0("group trends per region posterior draws ", day, ".csv"))
 
 eff    <- c(Bees = 1, Butterflies = 0.44, Hoverflies = 0.43, Moths = 0.3)
 visits <- c(Bees = 1, Butterflies = 0.17, Hoverflies = 0.51, Moths = 0.23)
