@@ -22,7 +22,16 @@ Script paths below that predate the restructuring refer to the old Dropbox folde
 - [ ] Freeze the data for the pollinator paper: a dated copy of `completeDataPollinators.RDS` plus its build script.
   - Extract the build into `R/01_build_data.R` (see "Data build" below).
   - Decouple it from the insectChange2.0 reconstruction, which will be published later.
-  - Needs the user's list of datasets added after the 2024 database version.
+  - **Provenance settled (2026-12-04):** see `data/dataset_provenance.csv`.
+    - **Base:** the build script reads database 6.0. Database 6.0 is version 5.3 (Aug 2023) plus the 2024 additions: comparing `Data 5.3` with `Data 6.0`, the only changes in pollinator datasets are those additions and 1 row of NL light trap.
+    - **33 datasets** come unchanged from InsectChange up to 2023.
+      - 22 datasets come from separate files, all dated 2023-08 or earlier except the 2024 additions.
+      - Not compared row by row with the 2023 database.
+    - **11 datasets were added for this study (2024):** 1563–1572, plus the hoverfly counts of 1409 Germany malaise traps (confirmed by the user).
+    - **3 older datasets were changed for this study:**
+      - UK hoverflies Owen: bees added (confirmed by the user);
+      - Panama bees: updated to 1979–2019 with 2 plots;
+      - Uganda butterflies: replaced by the 2011/2020 resampling with 10 plots.
 - [x] Record which outputs went to the collaborators, when, and from which commit: README, "Sent to collaborators". Keep it up to date.
 - [ ] Decide how this repo relates to the reanalysis and insectChange2.0 repos: shared functions (groupings, indices, model code) in one place, or copies.
 - [ ] Development scripts still `setwd()` into the Dropbox working folder and use relative `model_outputs/` paths. That works, but they could use `paths$fits` directly.
