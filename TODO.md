@@ -24,17 +24,21 @@ Script paths below that predate the restructuring refer to the old Dropbox folde
   - Decouple it from the insectChange2.0 reconstruction, which will be published later.
   - **Provenance settled (2026-12-04):** see `data/dataset_provenance.csv`.
     - **Base:** the build script reads database 6.0. Database 6.0 is version 5.3 (Aug 2023) plus the 2024 additions: comparing `Data 5.3` with `Data 6.0`, the only changes in pollinator datasets are those additions and 1 row of NL light trap.
-    - **33 datasets** come unchanged from InsectChange up to 2023.
+    - **34 datasets** come from InsectChange up to 2023, unchanged apart from 1394 (see below).
       - 22 datasets come from separate files, all dated 2023-08 or earlier except the 2024 additions.
       - Not compared row by row with the 2023 database.
-    - **11 datasets were added for this study (2024):** 1563–1572, plus the hoverfly counts of 1409 Germany malaise traps (confirmed by the user).
-    - **3 older datasets were changed for this study:**
+    - **12 datasets were added for this study (2024):** 1563–1572, the hoverfly counts of 1409 Germany malaise traps (confirmed by the user), and the Uganda resurvey (Korkiatupa 2023, now 1576).
+    - **2 older datasets were changed for this study:**
       - UK hoverflies Owen: bees added (confirmed by the user);
       - Panama bees: updated to 1979–2019 with 2 plots;
-      - Uganda butterflies: replaced by the 2011/2020 resampling with 10 plots.
+    - **Uganda (2026-12-04, user):** the 2024 build had put the Korkiatupa 2023 resurvey under ID 1394 and dropped Valtonen 2013 (plot 3, 2000–2011). They are separate datasets, as in insectChange2.0. `R/01_add_uganda_valtonen.R` restores Valtonen as 1394 (Fig. 1E rates × 88 trap-days, approximate counts) and relabels the resurvey as 1576, giving `completeDataPollinators 20261204.RDS` (48 datasets, now `paths$pollinator_data`; the July 2024 file is `paths$pollinator_data_2024`). Only the global models include Africa, so only they need refitting.
 - [x] Record which outputs went to the collaborators, when, and from which commit: README, "Sent to collaborators". Keep it up to date.
 - [ ] Decide how this repo relates to the reanalysis and insectChange2.0 repos: shared functions (groupings, indices, model code) in one place, or copies.
 - [ ] Development scripts still `setwd()` into the Dropbox working folder and use relative `model_outputs/` paths. That works, but they could use `paths$fits` directly.
+
+## Waiting for the honeybee decision
+
+- [ ] **Re-export the global rows with the Uganda split (48 datasets)**, together with any honeybee change. The global fits on the current data are already in `paths$fits`; the 47-dataset fits behind the sent numbers are kept as `*_data2024.rds`. Effect: unweighted −1.67 → −1.58 %/yr, effectiveness −1.97 → −1.84, effectiveness × visitation −2.11 → −2.01, butterflies −1.09 → −0.82; regional estimates unchanged. On re-export, change "47 datasets" in `export weighted estimates.R` and `taxon continent figure.R`, and the dataset counts in the methods.
 
 ## Outputs for collaborators (done 2026-12-04)
 

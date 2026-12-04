@@ -15,5 +15,9 @@ paths$fits            <- file.path(paths$work, "model_outputs")     # fitted mod
 paths$exports         <- file.path(paths$repo, "model_outputs")     # CSVs for the collaborators (tracked)
 paths$graphs          <- file.path(paths$repo, "graphs")            # figures (tracked)
 paths$groupings       <- file.path(paths$repo, "Scripts", "dataset_groupings.csv")
-paths$pollinator_data <- file.path(paths$data, "completeDataPollinators.RDS")
+# July 2024 build (47 datasets): the data behind everything sent to the collaborators up to 2026-12-04.
+paths$pollinator_data_2024 <- file.path(paths$data, "completeDataPollinators.RDS")
+# Current data (48 datasets): the 2024 build with the Uganda butterflies split into Valtonen 2013 (1394) and the
+# Korkiatupa 2023 resurvey (1576). Made by R/01_add_uganda_valtonen.R.
+paths$pollinator_data <- file.path(paths$data, "completeDataPollinators 20261204.RDS")
 for (p in c("data", "work", "fits")) if (!dir.exists(paths[[p]])) stop("folder not found: ", paths[[p]], " (set POLL_DATA / POLL_WORK)")

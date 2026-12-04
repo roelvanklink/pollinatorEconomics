@@ -2,14 +2,16 @@
 
 Trends in wild pollinator abundance (bees, butterflies, hoverflies, moths), per world region and pollinator group,
 and a weighted pollination service index. The outputs feed a global computable general equilibrium (CGE) model of how
-pollinator decline affects the world economy, run by our collaborators. The data are a subset of InsectChange: mostly
-the database up to 2024, plus later additions.
+pollinator decline affects the world economy, run by our collaborators. The data are a subset of InsectChange:
+the InsectChange database up to 2023 (version 5.3) plus datasets added for this study in 2024 (`data/dataset_provenance.csv`).
 
 ## Layout
 
 | Folder | Contents |
 |---|---|
 | `R/00_paths.R` | All paths (data, fitted models, outputs). Every script sources it. |
+| `R/01_add_uganda_valtonen.R` | Makes the current data (48 datasets) from the July 2024 build: splits the Uganda butterflies into Valtonen 2013 (1394) and the Korkiatupa 2023 resurvey (1576) |
+| `data/` | Dataset provenance table; the Valtonen 2013 Fig. 1E readings |
 | `Scripts/` | Current analysis: `taxon continent model 4c.R`, `taxon global model 4c.R`, the two export scripts, `taxon continent figure.R`, `weighting options.R`, `dataset groupings.R` with `dataset_groupings.csv` |
 | `Scripts/development/` | How the model was chosen: random-slope checks (steps 1–4), simulation (step 5), year-noise comparison (step 6), continent models, Tweedie |
 | `Scripts/archive_2024/` | The 2024–25 global and weighted models (`inla-pollinator-global-model FIXED HR.R` produced the January 2025 numbers) |
