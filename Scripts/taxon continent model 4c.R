@@ -21,6 +21,19 @@ args    <- commandArgs(trailingOnly = TRUE)
 excl    <- sub("^exclude=", "", grep("^exclude=", args, value = TRUE))
 excl    <- if (length(excl)) as.integer(strsplit(excl, ",")[[1]]) else integer(0)
 tag     <- if (length(excl)) paste0("_excl", paste(excl, collapse = "_")) else ""
+# mincell=<k>: group x continent cells with fewer than k datasets get no own deviation, and fall back to continent +
+# group slope, as empty cells do. The deviation of such a dataset then sits in its dataset slope. Outputs: _min<k>
+mincell <- as.integer(sub("^mincell=", "", grep("^mincell=", args, value = TRUE)))
+if (!length(mincell)) mincell <- 0L
+if (mincell > 0) tag <- paste0(tag, "_min", mincell)
+# stz: the group x continent deviations of the cells with their own deviation sum to zero within each continent,
+# so the continent slope is the average trend of those groups. Without it, a removed (or any) cell deviation can be
+# re-expressed as a shift of the continent slope plus compensating deviations of the other groups. Outputs: _stz
+# stz2: in addition, the deviations sum to zero within each group (across continents), so the group slope is the
+# average group effect over the continents where that group has its own deviation (a pure interaction term).
+stz2 <- "stz2" %in% args
+stz  <- "stz" %in% args || stz2
+if (stz) tag <- paste0(tag, if (stz2) "_stz2" else "_stz")
 out     <- function(stem, ext) paste0("model_outputs/taxon_continent_", stem, tag, ext)
 f_model <- out("model_4c", ".rds")
 
@@ -58,6 +71,27 @@ cells$cell <- paste(cells$group, cells$continent, sep = " | ")
 dc$Taxon_slope     <- factor(as.character(dc$pollinatorGroup), levels = groups)
 dc$TaxonCont_slope <- factor(paste(dc$pollinatorGroup, dc$Continent2, sep = " | "), levels = cells$cell)
 dc$DatasetTaxon    <- interaction(dc$Datasource_ID, dc$pollinatorGroup, drop = TRUE)
+cell_nds <- tapply(dc$Datasource_ID, dc$TaxonCont_slope, function(x) length(unique(x)))
+cell_nds[is.na(cell_nds)] <- 0
+cells$own_deviation <- as.vector(cell_nds[cells$cell] >= max(mincell, 1))
+if (mincell > 0) {
+  thin <- names(cell_nds)[cell_nds > 0 & cell_nds < mincell]
+  cat("cells with <", mincell, "datasets, fall back to continent + group slope:", paste(thin, collapse = "; "), "\n")
+  dc$TaxonCont_slope[dc$TaxonCont_slope %in% thin] <- NA   # NA index: no group x continent deviation for these rows
+}
+# sum-to-zero constraint matrix: one row per continent, 1 for its cells with their own deviation (empty and
+# fallback cells stay free: their deviation is a draw from the prior)
+constrTC <- if (stz) {
+  A <- t(sapply(conts, function(cn) as.numeric(cells$continent == cn & cells$own_deviation)))
+  if (stz2) {
+    A <- rbind(A, t(sapply(groups, function(g) as.numeric(cells$group == g & cells$own_deviation))))
+    # the continent and group rows are linearly dependent (both sum to all own cells): keep independent rows only
+    keep <- c(); for (j in seq_len(nrow(A))) if (qr(A[c(keep, j), , drop = FALSE])$rank > length(keep)) keep <- c(keep, j)
+    A <- A[keep, , drop = FALSE]
+  }
+  cat("sum-to-zero constraints:", paste(rownames(A), collapse = ", "), "\n")
+  list(A = A, e = rep(0, nrow(A)))
+} else NULL
 
 Kc  <- length(unique(dc$Datasource_ID))
 dsc <- as.integer(factor(dc$Datasource_ID))
@@ -76,7 +110,7 @@ form <- as.formula(paste(
   "f(DatasourceLoc_4INLAslope,     cYear_loc,  model = 'iid', hyper = prior.slp) +",
   "f(DatasourceLocPlot_4INLAslope, cYear_plot, model = 'iid', hyper = prior.slp) +",
   "f(Taxon_slope,     cYear, model = 'iid', hyper = prior.slp) +",
-  "f(TaxonCont_slope, cYear, model = 'iid', hyper = prior.slp) +",
+  "f(TaxonCont_slope, cYear, model = 'iid', hyper = prior.slp, extraconstr = constrTC) +",
   "f(DatasetYear, model = 'iid', hyper = prior.int)"))
 
 if ("fit" %in% args) {
@@ -120,7 +154,7 @@ D <- B_cont[match(cells$continent, conts), ] + B_tax[match(cells$group, groups),
 nds <- table(factor(unique(dc[, c("Datasource_ID", "pollinatorGroup", "Continent2")])$pollinatorGroup, levels = groups),
              factor(unique(dc[, c("Datasource_ID", "pollinatorGroup", "Continent2")])$Continent2, levels = conts))
 cells$n_datasets <- nds[cbind(match(cells$group, groups), match(cells$continent, conts))]
-cell_tab <- cbind(cells[, c("continent", "group", "n_datasets")], t(apply(D, 1, q)))
+cell_tab <- cbind(cells[, c("continent", "group", "n_datasets", "own_deviation")], t(apply(D, 1, q)))
 cell_tab$pct_yr <- pct(cell_tab$mean); cell_tab$pct_lo <- pct(cell_tab$lo); cell_tab$pct_hi <- pct(cell_tab$hi)
 
 # group trends (across continents: equal continent weights) and continent trends (fixed slopes)
