@@ -1,4 +1,4 @@
-# Export of the unweighted pollinator abundance trends for the economic models (2026-12-04).
+# Export of the unweighted pollinator abundance trends for the economic models (2026-12-04; re-exported 2026-12-16 on the data without Apis mellifera, 48 datasets).
 # Same layout as "model_outputs/final model estimates negBino 20250121.csv" (written by FIXED HR.R line 938).
 #   Global:      model 4c on ALL data (Africa and Oceania included), from "model comparison step 6.R"
 #                -> model_outputs/step6_model_4c.rds, fixed effect cYear
@@ -14,7 +14,7 @@ source("R/00_paths.R"); setwd(paths$work)   # fitted models are read and written
 suppressMessages(library(INLA))
 f_glob <- "model_outputs/step6_model_4c.rds"
 f_cont <- "model_outputs/continent_model_4c.rds"
-f_out  <- file.path(paths$exports, "final model estimates unweighted 4c 20261204.csv")
+f_out  <- file.path(paths$exports, "final model estimates unweighted 4c 20261216.csv")
 d <- readRDS(paths$pollinator_data)
 
 # checks #######################################################################

@@ -36,9 +36,12 @@ Script paths below that predate the restructuring refer to the old Dropbox folde
 - [ ] Decide how this repo relates to the reanalysis and insectChange2.0 repos: shared functions (groupings, indices, model code) in one place, or copies.
 - [ ] Development scripts still `setwd()` into the Dropbox working folder and use relative `model_outputs/` paths. That works, but they could use `paths$fits` directly.
 
-## Waiting for the honeybee decision
+## Refit after excluding *A. mellifera* (decided 2026-12-16)
 
-- [ ] **Re-export the global rows with the Uganda split (48 datasets)**, together with any honeybee change. The global fits on the current data are already in `paths$fits`; the 47-dataset fits behind the sent numbers are kept as `*_data2024.rds`. Effect: unweighted −1.67 → −1.58 %/yr, effectiveness −1.97 → −1.84, effectiveness × visitation −2.11 → −2.01, butterflies −1.09 → −0.82; regional estimates unchanged. On re-export, change "47 datasets" in `export weighted estimates.R` and `taxon continent figure.R`, and the dataset counts in the methods.
+- [x] **Data without *A. mellifera*** (2026-12-16): `R/02_exclude_apis_mellifera.R` writes `completeDataPollinators 20261216.RDS`, now `paths$pollinator_data`. Pakistan (1571): Table 3 counts subtracted (bees 2006: 11616 → 8776). Georgia (1565): pooled share scaled per site; only 2019 changes, by 1 per site. Native *Apis* in Pakistan stay in.
+- [x] **Refit** (2026-12-16) on the new data: `step6_model_4c`, `continent_model_4c`, `taxon_global_model_4c` (+ draws), `taxon_continent_model_4c_min2_stz2` (+ draws, CSVs). Previous fits kept with suffix `_data20261204` (48 datasets, with *A. mellifera*); the old `continent_model_4c` (July 2024 data) as `_data2024`. Effect is small: global unweighted −1.58 → −1.58 %/yr; global bees −1.89 → −1.84; Asia (unweighted continent) −1.78 → −1.88. Asia bees has no own deviation (1 dataset, `mincell=2`), so Pakistan's bees move only the dataset slope.
+
+- [x] **Re-exported 2026-12-16** (Uganda split, 48 datasets, without *A. mellifera*): `final model estimates unweighted 4c 20261216.csv`, `final model estimates weighted 20261216.csv`, `group trends per region 20261216.csv` and `... posterior draws 20261216.csv`. Global: unweighted −1.58 %/yr, effectiveness −1.80, effectiveness × visitation −1.95. Not yet sent to the collaborators. Before: The global fits on the current data are already in `paths$fits`; the 47-dataset fits behind the sent numbers are kept as `*_data2024.rds`. Effect: unweighted −1.67 → −1.58 %/yr, effectiveness −1.97 → −1.84, effectiveness × visitation −2.11 → −2.01, butterflies −1.09 → −0.82; regional estimates unchanged. On re-export, change "47 datasets" in `export weighted estimates.R` and `taxon continent figure.R`, and the dataset counts in the methods.
 
 ## Outputs for collaborators (done 2026-12-04)
 
@@ -51,7 +54,7 @@ Script paths below that predate the restructuring refer to the old Dropbox folde
   
   All in the pollinatorEconomics repo, `main` at cd2d469.
 - [ ] **Awaiting answers from the collaborators:**
-  - honeybees: exclude managed *A. mellifera*? If so, rebuild the Pakistan bee series and refit;
+  - ~~honeybees~~: decided 2026-12-16, exclude managed *A. mellifera* (data done, refit pending; see above);
   - any crop-specific visitation shares.
 
 - [ ] **Pakistan sensitivity (run 2026-12-04, `exclude=1571`; outputs `*_excl1571*`).** Without Pakistan:

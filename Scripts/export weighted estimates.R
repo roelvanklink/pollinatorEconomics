@@ -1,13 +1,13 @@
 # Export of the weighted pollination service trends and the group x continent trends for the economic models
-# (2026-12-04). Three files in model_outputs/:
-#   1. "final model estimates weighted 20261204.csv": same layout as the unweighted export; weighted service index
+# (2026-12-04; re-exported 2026-12-16 on the data without Apis mellifera, 48 datasets). Three files in model_outputs/:
+#   1. "final model estimates weighted 20261216.csv": same layout as the unweighted export; weighted service index
 #      per region under two weightings (column weighting):
 #        "effectiveness"              : Anne's per-visit effectiveness, equal visitation
 #        "effectiveness x visitation" : effectiveness x visitation relative to bees (Page et al. 2021 data)
 #      Continents: groups with data in that continent only (weights renormalised). Global: all four groups.
-#   2. "group trends per region 20261204.csv": unweighted trend per pollinator group x region (+ Global), with the
+#   2. "group trends per region 20261216.csv": unweighted trend per pollinator group x region (+ Global), with the
 #      number of datasets and how the estimate was obtained.
-#   3. "group trends per region posterior draws 20261204.csv": 1000 joint posterior draws of those trends (log scale),
+#   3. "group trends per region posterior draws 20261216.csv": 1000 joint posterior draws of those trends (log scale),
 #      for any other weighting (for example per crop). Draws are joint within the continent model and within the
 #      global model, not across the two.
 # Sources (checked below from the model objects):
@@ -20,7 +20,7 @@ source("R/00_paths.R"); setwd(paths$work)   # fitted models are read and written
 suppressMessages(library(INLA))
 d <- readRDS(paths$pollinator_data)
 obs_ids <- function(dat) unique(dat$Datasource_ID[apply(!is.na(as.matrix(dat$Y)), 1, any)])
-day <- "20261204"
+day <- "20261216"
 f_w  <- file.path(paths$exports, paste0("final model estimates weighted ", day, ".csv"))
 f_g  <- file.path(paths$exports, paste0("group trends per region ", day, ".csv"))
 f_dr <- file.path(paths$exports, paste0("group trends per region posterior draws ", day, ".csv"))
@@ -99,7 +99,7 @@ how <- ifelse(cl$n_datasets == 0, "no data: continent + group trend",
               "fewer than 2 datasets: continent + group trend (data inform the dataset only)"))
 G <- rbind(
   cbind(data.frame(Region = "Global", group = groups, n_datasets = as.integer(xg$n_datasets[groups]),
-                   estimate = "estimated from data (all 47 datasets, Africa and Oceania included)"),
+                   estimate = "estimated from data (all 48 datasets, Africa and Oceania included)"),
         do.call(rbind, lapply(groups, function(g) summ(xg$draws[g, ])))),
   cbind(data.frame(Region = cl$continent, group = cl$group, n_datasets = as.integer(cl$n_datasets), estimate = how),
         do.call(rbind, lapply(seq_len(nrow(cl)), function(i) summ(xc$draws[i, ])))))

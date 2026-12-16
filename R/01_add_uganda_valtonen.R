@@ -18,7 +18,7 @@
 # would shift the codes of every dataset.
 #
 # Input:  paths$pollinator_data_2024 (completeDataPollinators.RDS, July 2024; not modified)
-# Output: paths$pollinator_data      (completeDataPollinators 20261204.RDS)
+# Output: paths$pollinator_data_20261204 (completeDataPollinators 20261204.RDS)
 # Run:    Rscript --no-init-file "R/01_add_uganda_valtonen.R"
 
 source("R/00_paths.R")
@@ -83,6 +83,6 @@ stopifnot(nrow(same) == sum(keep),
           identical(as.character(same$DatasourceLocPlot_4INLA), as.character(old$DatasourceLocPlot_4INLA[keep])),
           identical(same$Period_4INLA, old$Period_4INLA[keep]))
 
-saveRDS(d, paths$pollinator_data)
-cat("written:", paths$pollinator_data, "\n", nrow(d), "rows,", length(unique(d$Datasource_ID)), "datasets\n")
+saveRDS(d, paths$pollinator_data_20261204)
+cat("written:", paths$pollinator_data_20261204, "\n", nrow(d), "rows,", length(unique(d$Datasource_ID)), "datasets\n")
 print(aggregate(NumberRounded ~ Year, d[d$Datasource_ID == 1394, ], sum))

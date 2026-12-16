@@ -34,7 +34,7 @@ Region-specific trends were estimated with fixed slopes for each region: Asia, E
 South America) and North America. Africa and Oceania were excluded from the regional models because of data scarcity
 (3 datasets in total), but were included in a global model with a single slope. In the economic model, the global
 trend is used for these regions. The regional model contained 44 datasets (Asia 7, Europe 21, Latin America 9, North
-America 7; 9533 observations), the global model 47 datasets (9589 observations).
+America 7; 9533 observations), the global model 48 datasets (9729 observations).
 
 ## Trends per pollinator group
 
@@ -100,8 +100,11 @@ weighted index, so that group-specific weights can be applied per crop.
 
 - **[REF] for the effectiveness weights:** they are hard-coded as "Anne's weights" in the analysis code. Their
   published source has to be cited.
-- **Honeybees:** the Pakistan bee counts include *Apis mellifera* (19% of bees) besides native *Apis* species.
-  Pending a decision with the collaborators: if managed honeybees are excluded, add a sentence here.
+- **Honeybees (decided 2026-12-16):** managed *Apis mellifera* is excluded. It was removed from the Pakistan bee
+  counts (19% of bees; Table 3 of Khan et al. 2022) and from Georgia (3 individuals). Native *Apis* species in
+  Pakistan count as wild bees. Cardoso, Martins and Michigan already exclude it; the other bee datasets have none.
+  Possible sentence for the methods: "Managed honeybees (*Apis mellifera*) were excluded from all bee counts;
+  native *Apis* species were kept as wild pollinators."
 - **Model choice:** the dataset × year term was chosen over an AR1 term per plot in an earlier comparison (step 6).
   That comparison included observations whose predictive ordinates failed, and should be rechecked before we cite
   numbers for it (see the TODO).

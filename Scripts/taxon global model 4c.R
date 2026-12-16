@@ -1,5 +1,5 @@
 # Global pollinator group trends with model 4c (2026-12-04), for the weighted global estimate (Rest of World in the
-# economists' model). All 47 datasets, Africa and Oceania included; data preparation as in "model comparison step 6.R".
+# economists' model). All 48 datasets, Africa and Oceania included; data preparation as in "model comparison step 6.R".
 # Model: global 4c (one global slope cYear; random intercepts and slopes for dataset, location and plot; Period;
 # iid dataset x year; negative binomial with one dispersion per dataset) plus
 #   - random intercept per dataset x group (datasets that hold two groups)

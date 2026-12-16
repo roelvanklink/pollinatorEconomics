@@ -83,7 +83,7 @@ pB <- ggplot(b, aes(y = Region, colour = weighting, group = weighting)) +
 foot <- paste("Continents: negative binomial INLA model with random intercepts and slopes for dataset, location and plot,",
               "a dataset x year effect, continent slopes and group slopes, and group x continent deviations",
               "(sum-to-zero within continents and groups; none for cells with fewer than 2 datasets). 44 datasets.",
-              "Global: same model with one global slope and group slopes, 47 datasets.",
+              "Global: same model with one global slope and group slopes, 48 datasets.",
               "Credible intervals from 1000 joint posterior draws. 2026-12-04.")
 
 out <- file.path(paths$graphs, "taxon_continent_trends_service_index_v2.png")
